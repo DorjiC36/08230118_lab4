@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Journey | Dorji Choden</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+
+<body class="bg-gradient-to-b from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <a href="{% url 'index' %}" class="text-3xl font-bold hover:text-purple-300 transition">MyJourney</a>
+
+            <div class="space-x-6 hidden md:flex">
+                <a href="{% url 'index' %}" class="hover:text-purple-300 transition">Home</a>
+                <a href="{% url 'about' %}" class="hover:text-purple-300 transition">About Me</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden" onclick="document.getElementById('menu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                    class="w-7 h-7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="menu" class="hidden flex flex-col items-center bg-purple-600 text-white md:hidden pb-4">
+            <a href="{% url 'index' %}" class="py-2 hover:text-purple-300">Home</a>
+            <a href="{% url 'about' %}" class="py-2 hover:text-purple-300">About Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-12 bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 shadow-inner">
+        <h1 class="text-5xl font-extrabold text-purple-800 mb-3">My Learning Journey</h1>
+        <p class="text-gray-700 text-lg italic max-w-2xl mx-auto">
+            Welcome to my digital learning portfolio — a space to reflect, create, and share my growth in the world of IT and education.
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-12">
+
+        <!-- Recent Learning Highlights -->
+        <section>
+            <h2 class="text-3xl font-semibold text-indigo-800 mb-6 text-center">Recent Learning Highlights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for entry in learning_entries %}
+                    <div class="bg-white rounded-3xl shadow-xl p-6 hover:shadow-purple-300 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-xl font-semibold text-indigo-700 mb-3">{{ entry.title }}</h3>
+                        <p class="text-gray-700 mb-4">{{ entry.description }}</p>
+                        <p class="text-gray-400 text-sm text-right">{{ entry.date|date:"F Y" }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-gray-600 text-center col-span-3">No learning entries yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Project Snapshots -->
+        <section class="bg-white rounded-3xl shadow-xl mt-16 p-8 hover:shadow-purple-300 transition-all duration-300">
+            <h2 class="text-3xl font-semibold text-indigo-700 mb-6 text-center">Project Snapshots</h2>
+            <p class="text-gray-700 text-center mb-6">
+                These are sample screenshots from my admin dashboard and project work.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Project 1: Website -->
+                <div class="text-center">
+                    <img src="{% static 'images/website.png' %}" alt="Website Project"
+                         class="rounded-lg shadow-md mb-3 w-full h-64 object-cover">
+                    <h3 class="text-indigo-700 font-semibold text-xl">Website</h3>
+                    <p class="text-gray-600 mt-2">
+                        A personal portfolio website built using HTML, and CSS — showcasing my learning and skills.
+                    </p>
+                </div>
+
+                <!-- Project 2: Smart Dustbin -->
+                <div class="text-center">
+                    <img src="{% static 'images/smart dustbin.jpg' %}" alt="Smart Dustbin Project"
+                         class="rounded-lg shadow-md mb-3 w-full h-64 object-cover">
+                    <h3 class="text-indigo-700 font-semibold text-xl">Smart Dustbin</h3>
+                    <p class="text-gray-600 mt-2">
+                        An Arduino-powered project that automatically opens and closes the lid using sensors.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-600 py-6 bg-gradient-to-r from-purple-50 via-pink-50 to-indigo-50 mt-10">
+        &copy; 2025 My Journey | Dorji Choden
+    </footer>
+
+</body>
+</html>
